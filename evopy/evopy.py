@@ -8,32 +8,6 @@ from evopy.progress_report import ProgressReport
 class EvoPy:
     """Main class of the EvoPy package."""
 
-    def __init__(self, fitness_function, individual_length, warm_start=None, generations=100,
-                 population_size=30, num_children=1, mean=0, std=1, maximize=False, reporter=None):
-        """Initializes an EvoPy instance.
-
-        :param fitness_function: the fitness function on which the individuals are evaluated
-        :param individual_length: the length of each individual
-        :param warm_start: the individual to start from
-        :param generations: the number of generations to execute
-        :param population_size: the population size of each generation
-        :param num_children: the number of children generated per parent individual
-        :param mean: the mean for sampling the random offsets of the initial population
-        :param std: the standard deviation for sampling the random offsets of the initial population
-        :param maximize: whether the fitness function should be maximized or minimized
-        :param reporter: callback to be invoked at each generation with a ProgressReport as argument
-        """
-        self.fitness_function = fitness_function
-        self.individual_length = individual_length
-        self.warm_start = np.zeros(self.individual_length) if warm_start is None else warm_start
-        self.generations = generations
-        self.population_size = population_size
-        self.num_children = num_children
-        self.mean = mean
-        self.std = std
-        self.maximize = maximize
-        self.reporter = reporter
-
     def run(self):
         """Run the evolutionary strategy algorithm.
 

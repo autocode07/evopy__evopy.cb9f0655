@@ -49,7 +49,7 @@ class EvoPy:
         for generation in range(self.generations):
             children = [parent.reproduce() for _ in range(self.num_children)
                         for parent in population]
-            population = sorted(children + population, reverse=self.maximize,
+            population = sorted(population + children, reverse=self.maximize,
                                 key=lambda individual: individual.evaluate(self.fitness_function))
             population = population[:self.population_size]
             if not self.maximize:
